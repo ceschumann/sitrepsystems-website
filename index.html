@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SitRep Systems | Federal Power Platform Architecture</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SitRep Systems | Federal Power Platform Architecture</title>
   <meta name="description" content="SitRep Systems helps federal primes design, build, and transition governed Power Platform solutions for mission teams in GCC and GCC High environments.">
   <meta name="theme-color" content="#071421">
   <meta property="og:title" content="SitRep Systems | Federal Power Platform Architecture">
   <meta property="og:description" content="Governed Power Platform delivery for federal primes, mission teams, and compliance-heavy Microsoft 365 environments.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.sitrepsystems.com/">
-  <meta property="og:image" content="https://www.sitrepsystems.com/assets/img/sitrep-logo-dark-large.png">
+  <meta property="og:image" content="https://www.sitrepsystems.com/assets/img/sitrep-logo-og.png">
   <link rel="canonical" href="https://www.sitrepsystems.com/">
   <link id="theme-favicon" rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-light-32.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -34,356 +33,844 @@
       ]
     }
   </script>
+<script>{const r=document.documentElement,q=matchMedia("(prefers-color-scheme: light)");let t=null;try{t=localStorage.getItem("sitrep-theme")}catch(e){}if(t==="light"||t==="dark")r.dataset.theme=t;else{r.dataset.theme=q.matches?"light":"dark";q.addEventListener("change",e=>{let s=null;try{s=localStorage.getItem("sitrep-theme")}catch(x){}if(!s)r.dataset.theme=e.matches?"light":"dark"})}const f=document.getElementById("theme-favicon"),d=matchMedia("(prefers-color-scheme: dark)"),fi=()=>{if(f)f.href="assets/img/favicon-"+(d.matches?"dark":"light")+"-32.png?v=2"};fi();d.addEventListener("change",fi)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071421;--bg2:#0a1b2b;--card:#0c1e2f;--line:#1a3346;--ink:#eef4f8;--mute:#9fb2c2;--cy:#22d3ee;--mint:#5eead4;--net:#2dd4bf;--on:#071421;--blue:#1e88e5}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f9fc;--bg2:#e9f1f7;--card:#ffffff;--line:#d3e0ea;--ink:#0b1b2a;--mute:#4a6072;--cy:#0891b2;--mint:#0f8a8a;--net:#1b8fb0;--on:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(24px,4vw)}
+.band{padding:clamp(56px,8vw,112px) 0;position:relative}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.eye{font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0 0 14px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6.2vw,72px);font-weight:800}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:800;max-width:16ch}
+h3{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.15}
+.lede{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:22px 0 0}
+.sub{color:var(--mute);max-width:56ch;margin:18px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);cursor:pointer;font-size:16px;font-family:inherit}
+.btn.pri{background:var(--cy);border-color:var(--cy);color:var(--on);box-shadow:0 8px 28px color-mix(in srgb,var(--cy) 30%,transparent)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--mute);background:color-mix(in srgb,var(--card) 60%,transparent)}
+
+/* proposal markers */
+.new{display:inline-block;font:600 12px/1 Inter,sans-serif;background:#f59e0b;color:#1b1200;border-radius:4px;padding:5px 7px;margin-left:10px;vertical-align:middle;letter-spacing:0}
+.note{position:fixed;left:16px;bottom:16px;z-index:60;max-width:330px;background:#f59e0b;color:#1b1200;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px #0006}
+.note b{display:block}
+.note button{margin-top:8px;background:#1b1200;color:#fff;border:0;border-radius:4px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:32px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px}
+.brand b{display:block;font-size:26px;font-weight:800;line-height:.9;letter-spacing:-.02em}
+.brand small{display:block;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.34em;color:#2b9bf0;margin-top:3px}
+nav.menu{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto;align-items:center}
+nav.menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute);padding:8px 0}
+nav.menu a:hover{color:var(--ink)}
+.tog{width:48px;height:28px;border-radius:999px;border:1px solid var(--line);background:var(--card);position:relative;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);transition:transform .2s}
+:root[data-theme=light] .tog::after{transform:translateX(20px)}
+.burger{display:none}
+@media(max-width:860px){
+ nav.menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(24px,4vw) 16px}
+ nav.menu.open{display:flex}
+ .burger{display:inline-flex;margin-left:auto;min-height:44px}
+ .tog{margin-left:0}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center;background:radial-gradient(ellipse 55% 80% at 78% 55%,color-mix(in srgb,var(--net) 16%,transparent),transparent 70%)}
+.hero::before,.grid::before{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--net) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--net) 6%,transparent) 1px,transparent 1px);background-size:68px 68px;pointer-events:none}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.hero h1{max-width:14ch}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+.card .num{font:600 15px "JetBrains Mono",monospace;color:var(--mint);margin-bottom:22px}
+.card p{color:var(--mute);margin:12px 0 0}
+.card .use{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.card .use strong{color:var(--ink)}
+.card .kind{font:600 13px "JetBrains Mono",monospace;color:var(--mint);margin:0 0 14px}
+.card .stack{margin-top:18px;font-size:14px;font-weight:600;color:var(--cy)}
+
+/* federal ready */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.creds div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.creds span{display:block;font-size:14px;color:var(--mute)}
+.creds strong{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:44px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--ink);font:inherit;cursor:pointer;min-height:132px}
+.steps button b{display:block;color:var(--mint);font-size:17px;margin-bottom:8px}
+.steps button span{color:var(--mute);font-size:15px}
+.steps button[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset,0 10px 30px color-mix(in srgb,var(--cy) 14%,transparent)}
+
+/* see it work */
+.demo{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid var(--line)}
+.demo .split{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);align-items:center}
+@media(max-width:960px){.demo .split{grid-template-columns:minmax(0,1fr)}}
+.feats{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.feats li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--mute)}
+.feats li::before{content:"";width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.feats b{color:var(--ink);font-weight:600}
+.small{font-size:14px;color:var(--mute);margin-top:16px}
+.shot{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px #0008,0 0 0 1px color-mix(in srgb,var(--cy) 18%,transparent);transition:transform .25s}
+.shot:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar em{margin-left:8px;font-style:normal;font-weight:600;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 14px 0}
+.kpis div{border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.kpis span{display:block;font-size:11px;color:var(--mute)}
+.kpis b{font-size:18px}
+.kpis .warn b{color:#f59e0b}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 14px 14px}
+.lane{background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:6px;padding:8px;min-height:190px}
+.lane h4{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between}
+.tk{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:5px;padding:7px 8px;margin-bottom:7px;font-size:12px;line-height:1.3}
+.tk small{display:block;color:var(--mute);margin-top:4px;font-size:11px}
+.tk.red{border-left-color:#ef4444}.tk.amb{border-left-color:#f59e0b}.tk.grn{border-left-color:var(--mint)}
+.tk.lift{transform:rotate(-3deg) translateY(-4px);box-shadow:0 12px 24px #0007;border-color:var(--cy)}
+@media(max-width:520px){.kpis,.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lane:nth-child(n+3){display:none}}
+
+
+/* before and after slider */
+.demohead{align-items:end;gap:24px}
+.demohead .sub{margin:0}
+.ba{position:relative;margin-top:40px;height:clamp(380px,46vw,520px);border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #0008;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.pane{position:absolute;inset:0;overflow:hidden}
+.pane.new{background:var(--card);clip-path:inset(0 0 0 var(--p))}
+.pane.old{--cb:#fff;--cf:#f3f2f1;--ci:#323130;--cl:#605e5c;--cbd:#8a8886;background:var(--cb);color:var(--ci);font:14px/1.35 "Segoe UI","Open Sans",Arial,sans-serif}
+:root:not([data-theme=light]) .pane.old{--cb:#252423;--cf:#323130;--ci:#f3f2f1;--cl:#c8c6c4;--cbd:#8a8886}
+.ca-head{display:flex;align-items:center;gap:14px;background:#3860b2;color:#fff;height:52px;padding:0 14px;font-size:20px}
+.ca-head svg{width:22px;height:22px;flex:none}
+.ca-head span{flex:1}
+.ca-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);height:calc(100% - 52px)}
+.ca-list{border-right:1px solid var(--cbd);overflow:hidden}
+.ca-search{margin:10px;border:1px solid var(--cbd);padding:6px 8px;color:var(--cl)}
+.ca-row{padding:10px 12px;border-bottom:1px solid var(--cf)}
+.ca-row b{display:block;font-weight:600}
+.ca-row small{color:var(--cl)}
+.ca-row.sel{background:var(--cf);border-left:4px solid #3860b2}
+.ca-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:16px 18px;align-content:start}
+.ca-f label{display:block;font-weight:600;margin-bottom:4px}
+.ca-in{border:1px solid var(--cbd);padding:6px 8px;background:var(--cb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca-in.dd::after{content:"\25BE";float:right}
+.ca-in.cal::after{content:"\25A6";float:right;color:#3860b2}
+.ca-in.tall{height:70px;white-space:normal}
+.ca-f.wide{grid-column:1/-1}
+.pane.new .lanes{padding-bottom:14px}
+.pane.new .lane{min-height:clamp(220px,28vw,330px)}
+.tag{position:absolute;top:auto;bottom:14px;z-index:3;font:600 13px/1.2 Inter,sans-serif;padding:7px 10px;border-radius:6px;pointer-events:none;max-width:42%}
+.tag.l{left:14px;background:#323130;color:#fff}
+.tag.r{right:14px;background:var(--cy);color:var(--on)}
+.handle{position:absolute;top:0;bottom:0;left:var(--p);width:44px;margin-left:-22px;z-index:4;display:flex;justify-content:center;cursor:ew-resize}
+.handle::before{content:"";width:3px;height:100%;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.handle span{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 4px color-mix(in srgb,var(--cy) 30%,transparent),0 8px 20px #0007}
+.handle span::before,.handle span::after{content:"";position:absolute;top:15px;border:7px solid transparent}
+.handle span::before{left:4px;border-right-color:var(--on)}
+.handle span::after{right:4px;border-left-color:var(--on)}
+.handle:focus-visible span{outline:3px solid var(--ink);outline-offset:3px}
+.demobtns{align-items:center;margin-top:24px}
+@media(max-width:700px){.ca-list{display:none}.ca-body{grid-template-columns:minmax(0,1fr)}.ca-form{grid-template-columns:minmax(0,1fr)}.ca-f:nth-child(n+5){display:none}.tag{font-size:12px}}
+
+/* planning */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:14px;margin-top:40px;align-items:stretch}
+@media(max-width:960px){.plan{grid-template-columns:minmax(0,1fr)}}
+.plan label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+select,input,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+.res{background:var(--card);border:1px solid var(--cy);border-radius:8px;padding:16px 18px}
+.res span{font-size:14px;color:var(--mute)}
+.res strong{display:block;font-size:30px;line-height:1.1;color:var(--cy);margin:4px 0}
+
+/* contact */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.direct{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.direct a.mail{font-size:20px;font-weight:700;color:var(--cy);text-decoration:none}
+.li{display:inline-flex;align-items:center;gap:8px}
+.li svg{width:20px;height:20px}
+.ok{grid-column:1/-1;margin:0;color:var(--mint);font-weight:600;min-height:1.5em}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+
+/* capability statement */
+.cs-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 50% 80% at 80% 40%,color-mix(in srgb,var(--net) 16%,transparent),transparent 70%)}
+.cs-hero .split{align-items:end}
+.idbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.idbox dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:14px 0 0}
+.idbox dt{color:var(--mute)}
+.idbox dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.badge{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.badge svg{width:42px;height:42px;flex:none}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.cs-grid{grid-template-columns:minmax(0,1fr)}}
+.cs-grid ul{margin:14px 0 0;padding-left:20px;color:var(--mute)}
+.cs-grid li{margin:6px 0}
+
+
+/* hidden route line */
+.egg{position:absolute;right:max(24px,4vw);top:50%;transform:translateY(-50%);max-width:220px;text-align:right;z-index:2;font:500 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-decoration:none;text-shadow:0 0 8px var(--bg),0 0 2px var(--bg);opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
+.egg.on{opacity:1;visibility:visible}
+.heli{position:absolute;left:0;top:0;width:58px;height:58px;z-index:3;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s;border-radius:50%;cursor:pointer;will-change:transform}
+.heli.on{opacity:1;visibility:visible}
+.heli svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(var(--sx,4px) var(--sy,7px) 2px rgba(0,0,0,.4))}
+:root[data-theme=light] .heli svg{filter:drop-shadow(var(--sx,4px) var(--sy,7px) 2px rgba(11,27,42,.22))}
+.heli .disc{fill:var(--ink);opacity:.07}
+.heli .body{fill:var(--ink)}
+.heli .probe{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+.heli .eng{fill:var(--mute)}
+.heli .rotor{stroke:var(--mute);stroke-width:1.4;stroke-linecap:round;fill:var(--mute);opacity:.85}
+.heli:hover .body,.heli:focus-visible .body{fill:var(--cy)}
+.heli:focus-visible{outline:2px solid var(--cy);outline-offset:4px}
+@media(max-width:700px){.heli{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.heli{transition:none}}
+.egg:hover{color:var(--cy)}
+@media(prefers-reduced-motion:reduce){.egg{transition:none}}
+@media(max-width:1000px){.egg{top:18px;transform:none}.hero{padding:64px 0 48px}}
+
+/* story page */
+.story .split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+@media(max-width:900px){.story .split{grid-template-columns:minmax(0,1fr)}}
+.story .prose p{font-size:18px;color:var(--mute);max-width:60ch;margin:0 0 18px}
+.story .prose p strong{color:var(--ink)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:96px}
+.map svg{display:block;width:100%;height:auto}
+.map .cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}
+.facts div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card)}
+.facts b{display:block;font-size:28px;color:var(--cy);line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+.sign{margin:30px 0 8px;padding-top:22px;border-top:1px solid var(--line)}
+.sign .hand{display:block;font:600 clamp(40px,5vw,52px)/1 Caveat,"Segoe Script","Brush Script MT",cursive;color:var(--cy);transform:rotate(-2deg);transform-origin:left;margin-bottom:10px}
+.sign b{display:block;font-size:17px}
+.sign span:last-child{color:var(--mute);font-size:15px}
+
+/* demo page */
+.demopage{display:flex;flex-direction:column;height:calc(100vh - 77px);height:calc(100dvh - 77px)}
+.demobar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px max(24px,4vw);border-bottom:1px solid var(--line);background:var(--bg2)}
+.demobar p{margin:0;color:var(--mute);font-size:14px}
+.demobar .btn{min-height:40px}
+.demopage iframe{flex:1;width:100%;border:0;background:#071421}
+
+[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cy);color:var(--on);padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+.brand img{width:214px;height:auto;display:block}
+:root[data-theme=light] .brand .logo-dark,:root:not([data-theme=light]) .brand .logo-light{display:none}
+@media(max-width:700px){.brand img{width:176px}}
+.badge img{width:64px;height:auto;flex:none}
+</style>
 </head>
 <body>
-  <!--
-    Thanks for checking under the hood.
-    SitRep Systems builds for the people who use the system, audit the system, and inherit the system.
-  -->
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell nav">
-      <a class="brand" href="index.html" aria-label="SitRep Systems home">
-        <img class="brand-logo brand-logo-light" src="assets/img/sitrep-logo-light-small.png" srcset="assets/img/sitrep-logo-light-small.png 480w, assets/img/sitrep-logo-light-medium.png 960w, assets/img/sitrep-logo-light-large.png 1600w" sizes="214px" alt="SitRep Systems">
-        <img class="brand-logo brand-logo-dark" src="assets/img/sitrep-logo-dark-small.png" srcset="assets/img/sitrep-logo-dark-small.png 480w, assets/img/sitrep-logo-dark-medium.png 960w, assets/img/sitrep-logo-dark-large.png 1600w" sizes="214px" alt="SitRep Systems">
-      </a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#federal-ready">Federal-Ready</a>
-        <a href="#approach">Approach</a>
-        <a href="#work">Work</a>
-        <a href="capability-statement.html">Capability Statement</a>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
-        <span aria-hidden="true"></span>
-      </button>
+
+<a class="skip" href="#home">Skip to content</a>
+<header class="site">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="SitRep Systems home">
+   <img class="logo-light" src="assets/img/sitrep-logo-light-small.png" srcset="assets/img/sitrep-logo-light-small.png 480w, assets/img/sitrep-logo-light-medium.png 960w, assets/img/sitrep-logo-light-large.png 1600w" sizes="214px" alt="SitRep Systems">
+   <img class="logo-dark" src="assets/img/sitrep-logo-dark-small.png" srcset="assets/img/sitrep-logo-dark-small.png 480w, assets/img/sitrep-logo-dark-medium.png 960w, assets/img/sitrep-logo-dark-large.png 1600w" sizes="214px" alt="">
+  </a>
+  <button class="btn burger" type="button" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Primary navigation">
+   <a href="#capabilities">Capabilities</a>
+   <a href="#federal-ready">Federal-Ready</a>
+   <a href="#approach">Approach</a>
+   <a href="#work">Work</a>
+   <a href="#see-it-work">See it work</a>
+   <a href="#capability-statement">Capability Statement</a>
+  </nav>
+  <button class="tog" type="button" id="tog" aria-label="Switch theme"></button>
+ </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="home-view">
+ <section class="hero" id="home" aria-labelledby="h-hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <a class="egg" id="egg" href="#story">Built in 2009. Still flying. Read the story.</a>
+  <a class="heli" id="heli" href="#story" aria-label="Read the story" title="Read the story"><svg viewBox="-34 -34 68 68" aria-hidden="true">
+   <circle class="disc" r="27"/>
+   <g class="body">
+    <path d="M-1.5 12h3l-.5 20h-2z"/>
+    <rect x="1" y="28.8" width="8" height="2.2" rx="1.1"/>
+    <ellipse cx="-3" cy="30" rx="1" ry="5"/>
+    <rect x="-4" y="-21" width="8" height="35" rx="4"/>
+    <ellipse cx="-6.2" cy="6" rx="2.4" ry="6.5"/><ellipse cx="6.2" cy="6" rx="2.4" ry="6.5"/>
+    <path class="probe" d="M2.8 -17 L4.2 -33"/>
+   </g>
+   <g class="eng"><ellipse cx="-4.2" cy="-3" rx="1.5" ry="3.4"/><ellipse cx="4.2" cy="-3" rx="1.5" ry="3.4"/></g>
+   <g class="rotor"><path d="M0 0L0 -27M0 0L21.1 -16.8M0 0L26.3 6M0 0L11.7 24.3M0 0L-11.7 24.3M0 0L-26.3 6M0 0L-21.1 -16.8"/><circle r="2.2"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".42s" repeatCount="indefinite"/></g>
+  </svg></a>
+  <div class="wrap">
+   <p class="eye">SDVOSB Power Platform architecture</p>
+   <h1 id="h-hero">Federal delivery intelligence for Microsoft Power Platform teams.</h1>
+   <p class="lede">SitRep Systems helps primes and mission teams turn complex workflows into governed Power Apps, Dataverse models, automations, dashboards, and transition-ready operating patterns.</p>
+   <div class="btns">
+    <a class="btn pri" href="#contact">Start a Conversation</a>
+    <a class="btn" href="#see-it-work">See It Work</a>
+    <a class="btn" href="#capability-statement">View Capability Statement</a>
+   </div>
+   <div class="tags" aria-label="Federal readiness highlights"><span>GCC and GCC High</span><span>508-aware UI</span><span>ATO-aware delivery</span><span>SAFe and Agile</span></div>
+  </div>
+ </section>
+
+ <section class="band" id="capabilities">
+  <div class="wrap">
+   <p class="eye">Capabilities</p>
+   <h2>Built for the work behind federal modernization.</h2>
+   <p class="sub">Three focused lanes that match how capture teams, delivery teams, and government PMs actually evaluate support.</p>
+   <div class="cards" id="capCards"></div>
+  </div>
+ </section>
+
+ <section class="band alt grid" id="federal-ready">
+  <div class="wrap split" style="position:relative">
+   <div>
+    <p class="eye">Federal-Ready</p>
+    <h2>Credible in capture. Practical in delivery.</h2>
+    <p class="sub">Experience with federal planning environments, compliance-heavy delivery, and Microsoft cloud boundaries gives primes a sharper partner for Power Platform work.</p>
+   </div>
+   <div class="creds" id="creds"></div>
+  </div>
+ </section>
+
+ <section class="band" id="approach">
+  <div class="wrap">
+   <p class="eye">Approach</p>
+   <h2>A delivery path that survives handoff.</h2>
+   <div class="steps" id="steps"></div>
+  </div>
+ </section>
+
+ <section class="band alt" id="work">
+  <div class="wrap">
+   <p class="eye">Selected Work</p>
+   <h2>Representative federal modernization patterns.</h2>
+   <div class="cards" id="workCards"></div>
+  </div>
+ </section>
+
+ <section class="band demo" id="see-it-work" aria-labelledby="h-demo">
+  <div class="wrap">
+   <div class="split demohead">
+    <div>
+     <p class="eye">See it work</p>
+     <h2 id="h-demo">Power Platform applications, taken to the next level.</h2>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-orbit" aria-hidden="true">
-        <svg class="hero-network" viewBox="0 0 820 520" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="6" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <line class="hero-link" data-a="0" data-b="1" x1="120" y1="420" x2="460" y2="90" />
-          <line class="hero-link" data-a="1" data-b="2" x1="460" y1="90" x2="700" y2="260" />
-          <line class="hero-link" data-a="2" data-b="3" x1="700" y1="260" x2="620" y2="430" />
-          <line class="hero-link" data-a="3" data-b="0" x1="620" y1="430" x2="120" y2="420" />
-          <line class="hero-link" data-a="0" data-b="4" x1="120" y1="420" x2="320" y2="260" />
-          <line class="hero-link" data-a="4" data-b="1" x1="320" y1="260" x2="460" y2="90" />
-          <line class="hero-link" data-a="4" data-b="5" x1="320" y1="260" x2="500" y2="360" />
-          <line class="hero-link" data-a="5" data-b="3" x1="500" y1="360" x2="620" y2="430" />
-          <line class="hero-link" data-a="6" data-b="0" x1="200" y1="300" x2="120" y2="420" />
-          <line class="hero-link" data-a="6" data-b="4" x1="200" y1="300" x2="320" y2="260" />
-          <line class="hero-link" data-a="7" data-b="1" x1="400" y1="200" x2="460" y2="90" />
-          <line class="hero-link" data-a="7" data-b="4" x1="400" y1="200" x2="320" y2="260" />
-          <line class="hero-link" data-a="8" data-b="1" x1="600" y1="150" x2="460" y2="90" />
-          <line class="hero-link" data-a="8" data-b="2" x1="600" y1="150" x2="700" y2="260" />
-          <line class="hero-link" data-a="9" data-b="2" x1="750" y1="350" x2="700" y2="260" />
-          <line class="hero-link" data-a="9" data-b="3" x1="750" y1="350" x2="620" y2="430" />
-          <line class="hero-link" data-a="10" data-b="0" x1="100" y1="350" x2="120" y2="420" />
-          <line class="hero-link" data-a="10" data-b="6" x1="100" y1="350" x2="200" y2="300" />
-          <line class="hero-link" data-a="11" data-b="5" x1="550" y1="400" x2="500" y2="360" />
-          <line class="hero-link" data-a="11" data-b="3" x1="550" y1="400" x2="620" y2="430" />
-          <line class="hero-link" data-a="12" data-b="1" x1="350" y1="100" x2="460" y2="90" />
-          <line class="hero-link" data-a="12" data-b="4" x1="350" y1="100" x2="320" y2="260" />
-          <line class="hero-link" data-a="13" data-b="2" x1="650" y1="100" x2="700" y2="260" />
-          <line class="hero-link" data-a="13" data-b="8" x1="650" y1="100" x2="600" y2="150" />
-          <line class="hero-link" data-a="14" data-b="3" x1="450" y1="450" x2="620" y2="430" />
-          <line class="hero-link" data-a="14" data-b="5" x1="450" y1="450" x2="500" y2="360" />
-          <line class="hero-link" data-a="15" data-b="4" x1="250" y1="150" x2="320" y2="260" />
-          <line class="hero-link" data-a="15" data-b="12" x1="250" y1="150" x2="350" y2="100" />
-          <line class="hero-link" data-a="16" data-b="0" x1="150" y1="200" x2="120" y2="420" />
-          <line class="hero-link" data-a="16" data-b="6" x1="150" y1="200" x2="200" y2="300" />
-          <line class="hero-link" data-a="17" data-b="3" x1="700" y1="450" x2="620" y2="430" />
-          <line class="hero-link" data-a="17" data-b="9" x1="700" y1="450" x2="750" y2="350" />
-          <line class="hero-link" data-a="18" data-b="0" x1="50" y1="250" x2="120" y2="420" />
-          <line class="hero-link" data-a="18" data-b="10" x1="50" y1="250" x2="100" y2="350" />
-          <line class="hero-link" data-a="19" data-b="2" x1="800" y1="200" x2="700" y2="260" />
-          <line class="hero-link" data-a="19" data-b="9" x1="800" y1="200" x2="750" y2="350" />
-          <line class="hero-link" data-a="20" data-b="16" x1="90" y1="145" x2="150" y2="200" />
-          <line class="hero-link" data-a="20" data-b="18" x1="90" y1="145" x2="50" y2="250" />
-          <line class="hero-link" data-a="21" data-b="15" x1="205" y1="85" x2="250" y2="150" />
-          <line class="hero-link" data-a="21" data-b="12" x1="205" y1="85" x2="350" y2="100" />
-          <line class="hero-link" data-a="22" data-b="12" x1="310" y1="35" x2="350" y2="100" />
-          <line class="hero-link" data-a="22" data-b="1" x1="310" y1="35" x2="460" y2="90" />
-          <line class="hero-link" data-a="23" data-b="1" x1="520" y1="40" x2="460" y2="90" />
-          <line class="hero-link" data-a="23" data-b="13" x1="520" y1="40" x2="650" y2="100" />
-          <line class="hero-link" data-a="24" data-b="13" x1="735" y1="70" x2="650" y2="100" />
-          <line class="hero-link" data-a="24" data-b="19" x1="735" y1="70" x2="800" y2="200" />
-          <line class="hero-link" data-a="25" data-b="18" x1="35" y1="120" x2="50" y2="250" />
-          <line class="hero-link" data-a="25" data-b="20" x1="35" y1="120" x2="90" y2="145" />
-          <line class="hero-link" data-a="26" data-b="16" x1="250" y1="215" x2="150" y2="200" />
-          <line class="hero-link" data-a="26" data-b="4" x1="250" y1="215" x2="320" y2="260" />
-          <line class="hero-link" data-a="27" data-b="7" x1="455" y1="240" x2="400" y2="200" />
-          <line class="hero-link" data-a="27" data-b="5" x1="455" y1="240" x2="500" y2="360" />
-          <line class="hero-link" data-a="28" data-b="8" x1="555" y1="230" x2="600" y2="150" />
-          <line class="hero-link" data-a="28" data-b="2" x1="555" y1="230" x2="700" y2="260" />
-          <line class="hero-link" data-a="29" data-b="19" x1="785" y1="120" x2="800" y2="200" />
-          <line class="hero-link" data-a="29" data-b="24" x1="785" y1="120" x2="735" y2="70" />
-          <line class="hero-link" data-a="30" data-b="10" x1="55" y1="455" x2="100" y2="350" />
-          <line class="hero-link" data-a="30" data-b="0" x1="55" y1="455" x2="120" y2="420" />
-          <line class="hero-link" data-a="31" data-b="0" x1="215" y1="475" x2="120" y2="420" />
-          <line class="hero-link" data-a="31" data-b="14" x1="215" y1="475" x2="450" y2="450" />
-          <line class="hero-link" data-a="32" data-b="14" x1="345" y1="505" x2="450" y2="450" />
-          <line class="hero-link" data-a="32" data-b="5" x1="345" y1="505" x2="500" y2="360" />
-          <line class="hero-link" data-a="33" data-b="14" x1="515" y1="500" x2="450" y2="450" />
-          <line class="hero-link" data-a="33" data-b="17" x1="515" y1="500" x2="700" y2="450" />
-          <line class="hero-link" data-a="34" data-b="17" x1="785" y1="495" x2="700" y2="450" />
-          <line class="hero-link" data-a="34" data-b="9" x1="785" y1="495" x2="750" y2="350" />
-          <line class="hero-link" data-a="35" data-b="6" x1="145" y1="285" x2="200" y2="300" />
-          <line class="hero-link" data-a="35" data-b="10" x1="145" y1="285" x2="100" y2="350" />
-          <line class="hero-link" data-a="36" data-b="4" x1="365" y1="320" x2="320" y2="260" />
-          <line class="hero-link" data-a="36" data-b="5" x1="365" y1="320" x2="500" y2="360" />
-          <line class="hero-link" data-a="37" data-b="11" x1="590" y1="335" x2="550" y2="400" />
-          <line class="hero-link" data-a="37" data-b="2" x1="590" y1="335" x2="700" y2="260" />
-          <line class="hero-link" data-a="38" data-b="9" x1="740" y1="415" x2="750" y2="350" />
-          <line class="hero-link" data-a="38" data-b="17" x1="740" y1="415" x2="700" y2="450" />
-          <line class="hero-link" data-a="39" data-b="7" x1="430" y1="145" x2="400" y2="200" />
-          <line class="hero-link" data-a="39" data-b="1" x1="430" y1="145" x2="460" y2="90" />
-          <circle class="hero-node" data-base-x="120" data-base-y="420" cx="120" cy="420" r="2.5" />
-          <circle class="hero-node" data-base-x="460" data-base-y="90" cx="460" cy="90" r="2.5" />
-          <circle class="hero-node" data-base-x="700" data-base-y="260" cx="700" cy="260" r="2.5" />
-          <circle class="hero-node" data-base-x="620" data-base-y="430" cx="620" cy="430" r="2.5" />
-          <circle class="hero-node" data-base-x="320" data-base-y="260" cx="320" cy="260" r="2.5" />
-          <circle class="hero-node" data-base-x="500" data-base-y="360" cx="500" cy="360" r="2.5" />
-          <circle class="hero-node" data-base-x="200" data-base-y="300" cx="200" cy="300" r="2.5" />
-          <circle class="hero-node" data-base-x="400" data-base-y="200" cx="400" cy="200" r="2.5" />
-          <circle class="hero-node" data-base-x="600" data-base-y="150" cx="600" cy="150" r="2.5" />
-          <circle class="hero-node" data-base-x="750" data-base-y="350" cx="750" cy="350" r="2.5" />
-          <circle class="hero-node" data-base-x="100" data-base-y="350" cx="100" cy="350" r="2.5" />
-          <circle class="hero-node" data-base-x="550" data-base-y="400" cx="550" cy="400" r="2.5" />
-          <circle class="hero-node" data-base-x="350" data-base-y="100" cx="350" cy="100" r="2.5" />
-          <circle class="hero-node" data-base-x="650" data-base-y="100" cx="650" cy="100" r="2.5" />
-          <circle class="hero-node" data-base-x="450" data-base-y="450" cx="450" cy="450" r="2.5" />
-          <circle class="hero-node" data-base-x="250" data-base-y="150" cx="250" cy="150" r="2.5" />
-          <circle class="hero-node" data-base-x="150" data-base-y="200" cx="150" cy="200" r="2.5" />
-          <circle class="hero-node" data-base-x="700" data-base-y="450" cx="700" cy="450" r="2.5" />
-          <circle class="hero-node" data-base-x="50" data-base-y="250" cx="50" cy="250" r="2.5" />
-          <circle class="hero-node" data-base-x="800" data-base-y="200" cx="800" cy="200" r="2.5" />
-          <circle class="hero-node" data-base-x="90" data-base-y="145" cx="90" cy="145" r="2.5" />
-          <circle class="hero-node" data-base-x="205" data-base-y="85" cx="205" cy="85" r="2.5" />
-          <circle class="hero-node" data-base-x="310" data-base-y="35" cx="310" cy="35" r="2.5" />
-          <circle class="hero-node" data-base-x="520" data-base-y="40" cx="520" cy="40" r="2.5" />
-          <circle class="hero-node" data-base-x="735" data-base-y="70" cx="735" cy="70" r="2.5" />
-          <circle class="hero-node" data-base-x="35" data-base-y="120" cx="35" cy="120" r="2.5" />
-          <circle class="hero-node" data-base-x="250" data-base-y="215" cx="250" cy="215" r="2.5" />
-          <circle class="hero-node" data-base-x="455" data-base-y="240" cx="455" cy="240" r="2.5" />
-          <circle class="hero-node" data-base-x="555" data-base-y="230" cx="555" cy="230" r="2.5" />
-          <circle class="hero-node" data-base-x="785" data-base-y="120" cx="785" cy="120" r="2.5" />
-          <circle class="hero-node" data-base-x="55" data-base-y="455" cx="55" cy="455" r="2.5" />
-          <circle class="hero-node" data-base-x="215" data-base-y="475" cx="215" cy="475" r="2.5" />
-          <circle class="hero-node" data-base-x="345" data-base-y="505" cx="345" cy="505" r="2.5" />
-          <circle class="hero-node" data-base-x="515" data-base-y="500" cx="515" cy="500" r="2.5" />
-          <circle class="hero-node" data-base-x="785" data-base-y="495" cx="785" cy="495" r="2.5" />
-          <circle class="hero-node" data-base-x="145" data-base-y="285" cx="145" cy="285" r="2.5" />
-          <circle class="hero-node" data-base-x="365" data-base-y="320" cx="365" cy="320" r="2.5" />
-          <circle class="hero-node" data-base-x="590" data-base-y="335" cx="590" cy="335" r="2.5" />
-          <circle class="hero-node" data-base-x="740" data-base-y="415" cx="740" cy="415" r="2.5" />
-          <circle class="hero-node" data-base-x="430" data-base-y="145" cx="430" cy="145" r="2.5" />
-        </svg>
+    <p class="sub">Most Power Platform apps stop at a plain form. Drag the slider to see the same project go from the usual screen to an app your team would choose to use.</p>
+   </div>
+   <div class="ba" id="ba" style="--p:50%">
+    <div class="pane old" aria-hidden="true">
+     <div class="ca-head"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Edit Project</span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+     <div class="ca-body">
+      <div class="ca-list">
+       <div class="ca-search">Search items</div>
+       <div class="ca-row sel"><b>Briefing dashboard</b><small>In Progress</small></div>
+       <div class="ca-row"><b>Approval routing</b><small>In Progress</small></div>
+       <div class="ca-row"><b>Role model review</b><small>Blocked</small></div>
+       <div class="ca-row"><b>Training guide</b><small>Review</small></div>
+       <div class="ca-row"><b>508 checks</b><small>Review</small></div>
       </div>
-      <div class="shell hero-grid hero-grid-simple">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">SDVOSB Power Platform architecture</p>
-          <h1 id="hero-title">Federal delivery intelligence for Microsoft Power Platform teams.</h1>
-          <p class="hero-lede">SitRep Systems helps primes and mission teams turn complex workflows into governed Power Apps, Dataverse models, automations, dashboards, and transition-ready operating patterns.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#contact">Start a Conversation</a>
-            <a class="button secondary" href="capability-statement.html">View Capability Statement</a>
-          </div>
-          <div class="trust-strip" aria-label="Federal readiness highlights">
-            <span>GCC and GCC High</span>
-            <span>508-aware UI</span>
-            <span>ATO-aware delivery</span>
-            <span>SAFe and Agile</span>
-          </div>
-        </div>
+      <div class="ca-form">
+       <div class="ca-f"><label>* Title</label><div class="ca-in">Briefing dashboard</div></div>
+       <div class="ca-f"><label>Status</label><div class="ca-in dd">In Progress</div></div>
+       <div class="ca-f"><label>Owner</label><div class="ca-in">J. Rivera</div></div>
+       <div class="ca-f"><label>Due Date</label><div class="ca-in cal">12/30/2026</div></div>
+       <div class="ca-f"><label>Percent Complete</label><div class="ca-in">60</div></div>
+       <div class="ca-f wide"><label>Notes</label><div class="ca-in tall">Waiting on data from reporting team. Follow up next week.</div></div>
       </div>
-    </section>
-
-    <section id="capabilities" class="section shell" aria-labelledby="capabilities-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Capabilities</p>
-        <h2 id="capabilities-title">Built for the work behind federal modernization.</h2>
-        <p>Three focused lanes that match how capture teams, delivery teams, and government PMs actually evaluate support.</p>
-      </div>
-      <div class="capability-grid">
-        <article class="capability-card reveal" tabindex="0">
-          <span class="card-index">01</span>
-          <h3>Power Platform Solution Architecture</h3>
-          <p>Architecture for Power Apps, Power Automate, Dataverse, Power BI, Teams, and Microsoft 365 data sources.</p>
-          <div class="card-depth">
-            <strong>Useful when:</strong>
-            <span>Replacing spreadsheets, SharePoint sprawl, manual status trackers, and brittle handoffs.</span>
-          </div>
-        </article>
-        <article class="capability-card reveal" tabindex="0">
-          <span class="card-index">02</span>
-          <h3>Federal Human-Centered Delivery</h3>
-          <p>Discovery, journey mapping, backlog shaping, and iterative delivery for users who work inside real policy constraints.</p>
-          <div class="card-depth">
-            <strong>Useful when:</strong>
-            <span>The workflow must be usable, 508-aware, demo-ready, and credible with government stakeholders.</span>
-          </div>
-        </article>
-        <article class="capability-card reveal" tabindex="0">
-          <span class="card-index">03</span>
-          <h3>Governed Modernization and AI</h3>
-          <p>Modern delivery patterns that respect GCC, GCC High, FedRAMP boundaries, and agency-approved AI tooling.</p>
-          <div class="card-depth">
-            <strong>Useful when:</strong>
-            <span>A team needs Copilot Studio or AI-augmented workflows without stepping outside approved guardrails.</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="federal-ready" class="section federal-band" aria-labelledby="federal-title">
-      <div class="shell federal-layout">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Federal-Ready</p>
-          <h2 id="federal-title">Credible in capture. Practical in delivery.</h2>
-          <p>Experience with federal planning environments, compliance-heavy delivery, and Microsoft cloud boundaries gives primes a sharper partner for Power Platform work.</p>
-        </div>
-        <div class="federal-data reveal">
-          <div><span>Environment</span><strong>GCC / GCC High</strong></div>
-          <div><span>Delivery</span><strong>SAFe / Agile</strong></div>
-          <div><span>Accessibility</span><strong>Section 508 aware</strong></div>
-          <div><span>Governance</span><strong>ATO-aware build patterns</strong></div>
-          <div><span>UEI</span><strong>WBTEMR2DWUE4</strong></div>
-          <div><span>CAGE</span><strong>141M2</strong></div>
-          <div><span>NAICS</span><strong>541511 / 541519 / 541611</strong></div>
-          <div><span>Certification</span><strong>Veteran-Owned / SDVOSB</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="approach" class="section shell" aria-labelledby="approach-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Approach</p>
-        <h2 id="approach-title">A delivery path that survives handoff.</h2>
-      </div>
-      <div class="timeline" data-stepper>
-        <button class="step is-active" type="button" data-step="0" aria-pressed="true">
-          <span>Discover</span>
-          <small>Map users, pain points, data, constraints, and mission outcomes.</small>
-        </button>
-        <button class="step" type="button" data-step="1" aria-pressed="false">
-          <span>Design</span>
-          <small>Shape journeys, screens, roles, security, and reporting needs.</small>
-        </button>
-        <button class="step" type="button" data-step="2" aria-pressed="false">
-          <span>Build</span>
-          <small>Deliver Power Apps, Dataverse, automations, and dashboards in increments.</small>
-        </button>
-        <button class="step" type="button" data-step="3" aria-pressed="false">
-          <span>Govern</span>
-          <small>Align with ATO, 508, environment strategy, and maintainable patterns.</small>
-        </button>
-        <button class="step" type="button" data-step="4" aria-pressed="false">
-          <span>Transition</span>
-          <small>Document, train, and hand off cleanly to government or prime teams.</small>
-        </button>
-      </div>
-    </section>
-
-    <section id="work" class="section shell" aria-labelledby="work-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Selected Work</p>
-        <h2 id="work-title">Representative federal modernization patterns.</h2>
-      </div>
-      <div class="work-grid">
-        <article class="work-card reveal">
-          <p class="work-type">Intake modernization</p>
-          <h3>From spreadsheet queue to governed workflow</h3>
-          <p>Modeled request intake, status, ownership, and reporting in Dataverse with a Power Apps front end and Power Automate notifications.</p>
-          <span>Power Apps / Dataverse / Power Automate</span>
-        </article>
-        <article class="work-card reveal">
-          <p class="work-type">Executive reporting</p>
-          <h3>Cleaner briefing visibility from scattered sources</h3>
-          <p>Reframed recurring status reporting into a governed data model and Power BI view that reduced manual reconciliation.</p>
-          <span>Power BI / SharePoint / Dataverse</span>
-        </article>
-        <article class="work-card reveal">
-          <p class="work-type">Compliance-aware delivery</p>
-          <h3>Usable app patterns inside federal constraints</h3>
-          <p>Supported iterative delivery, stakeholder demos, 508-aware interface decisions, and transition planning for government maintainers.</p>
-          <span>GCC / Teams / Microsoft 365</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell estimator-section" aria-labelledby="estimator-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Planning Tool</p>
-        <h2 id="estimator-title">Estimate the shape of an engagement.</h2>
-        <p>This is planning guidance, not a quote. It helps frame scope before a capture call or discovery session.</p>
-      </div>
-      <form class="estimator reveal" data-estimator>
-        <label>
-          Organization size
-          <select name="size">
-            <option value="small">Single team</option>
-            <option value="mid">Multiple offices</option>
-            <option value="large">Enterprise program</option>
-          </select>
-        </label>
-        <label>
-          Workflow complexity
-          <select name="complexity">
-            <option value="simple">Focused workflow</option>
-            <option value="moderate">Multi-role process</option>
-            <option value="complex">Cross-system modernization</option>
-          </select>
-        </label>
-        <label>
-          Environment
-          <select name="environment">
-            <option value="commercial">Commercial</option>
-            <option value="gcc">GCC</option>
-            <option value="gcchigh">GCC High</option>
-          </select>
-        </label>
-        <output class="estimate-output" data-estimate-output>
-          <span>Likely shape</span>
-          <strong>4 to 8 weeks</strong>
-          <small>Discovery, prototype, build increment, and transition notes with a lean delivery team.</small>
-        </output>
-      </form>
-    </section>
-
-    <section id="contact" class="section contact-band" aria-labelledby="contact-title">
-      <div class="shell contact-layout">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Bring sharper Power Platform delivery into the capture conversation.</h2>
-          <p>Use the direct email below for teaming, capability statement requests, or early scope discussions.</p>
-        </div>
-        <div class="contact-card reveal">
-          <a class="contact-link" href="mailto:info@sitrepsystems.com">info@sitrepsystems.com</a>
-          <p>Formspree and LinkedIn can be added after endpoint and profile confirmation.</p>
-          <a class="button primary" href="mailto:info@sitrepsystems.com?subject=SitRep%20Systems%20Capability%20Statement">Request a Capability Statement</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-layout">
-      <span>&copy; 2026 SitRep Systems. All rights reserved.</span>
-      <a href="capability-statement.html">Capability Statement</a>
+     </div>
     </div>
-  </footer>
-  <script src="assets/js/site.js?v=2" defer></script>
+    <div class="pane new" aria-hidden="true">
+     <div class="bar"><i></i><i></i><i></i><em>Ops board</em><span style="margin-left:auto">Board &middot; Timeline</span></div>
+     <div class="kpis"><div><span>Active</span><b>14</b></div><div><span>On track</span><b>9</b></div><div class="warn"><span>Conflicts</span><b>4</b></div><div><span>Blocked</span><b>1</b></div></div>
+     <div class="lanes" id="lanes"></div>
+    </div>
+    <span class="tag l">The usual way: a native Canvas form</span>
+    <span class="tag r">The SitRep way</span>
+    <div class="handle" id="baHandle" role="slider" tabindex="0" aria-label="Compare the usual app with the SitRep app" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+   </div>
+   <div class="btns demobtns">
+    <a class="btn pri" href="#demo">Open the Live Demo</a>
+    <a class="btn" href="#contact">Talk About Your Workflow</a>
+    <p class="small" style="margin:0">Fictional program and sample data. Runs right in your browser, nothing to install.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="planning">
+  <div class="wrap">
+   <p class="eye">Planning Tool</p>
+   <h2>Estimate the shape of an engagement.</h2>
+   <p class="sub">This is planning guidance, not a quote. It helps frame scope before a capture call or discovery session.</p>
+   <div class="plan">
+    <div><label for="pSize">Organization size</label><select id="pSize"><option>Single team</option><option>Multiple offices</option><option>Enterprise program</option></select></div>
+    <div><label for="pCx">Workflow complexity</label><select id="pCx"><option>Focused workflow</option><option>Multi-role process</option><option>Cross-system modernization</option></select></div>
+    <div><label for="pEnv">Environment</label><select id="pEnv"><option>Commercial</option><option>GCC</option><option>GCC High</option></select></div>
+    <div class="res" role="status" aria-live="polite"><span>Likely shape</span><strong id="pOut">4 to 8 weeks</strong><span id="pTeam">lean architect plus delivery support across discovery, design, build, governance, and transition.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt grid" id="contact">
+  <div class="wrap split" style="position:relative">
+   <div>
+    <p class="eye">Contact</p>
+    <h2>Bring sharper Power Platform delivery into the capture conversation.</h2>
+    <p class="sub">Send a note below, or use the direct email for teaming, capability statement requests, or early scope discussions.</p>
+    <div class="direct">
+     <a class="mail" href="mailto:info@sitrepsystems.com">info@sitrepsystems.com</a>
+    </div>
+    <div class="btns">
+     <a class="btn" href="mailto:info@sitrepsystems.com?subject=SitRep%20Systems%20Capability%20Statement">Request a Capability Statement</a>
+    </div>
+   </div>
+   <form class="form" id="cform" novalidate>
+    <p class="full eye" style="margin:0">Send a message</p>
+    <div><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
+    <div><label for="cOrg">Organization</label><input id="cOrg" autocomplete="organization"></div>
+    <div class="full"><label for="cEmail">Work email</label><input id="cEmail" type="email" autocomplete="email"></div>
+    <div class="full"><label for="cTopic">Topic</label><select id="cTopic"><option>Teaming on a pursuit</option><option>Capability statement request</option><option>Early scope discussion</option><option>Something else</option></select></div>
+    <div class="full"><label for="cMsg">Message</label><textarea id="cMsg"></textarea></div>
+    <div class="full"><button class="btn pri" type="submit">Send Message</button></div>
+    <p class="ok" id="cOk" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </section>
+</main>
+
+<!-- ============ CAPABILITY STATEMENT ============ -->
+<main id="cs-view" hidden>
+ <section class="band cs-hero grid">
+  <div class="wrap split" style="position:relative">
+   <div>
+    <p class="eye">Capability Statement</p>
+    <h1 style="font-size:clamp(38px,5.4vw,64px);max-width:15ch">Power Platform delivery for federal modernization.</h1>
+    <p class="lede">SitRep Systems supports primes and federal mission teams with architecture, workflow modernization, reporting, and transition-ready Microsoft 365 delivery.</p>
+    <div class="btns"><a class="btn pri" href="mailto:info@sitrepsystems.com?subject=SitRep%20Systems%20Capability%20Statement">Request PDF</a><a class="btn" href="#home">Return Home</a></div>
+   </div>
+   <aside class="idbox" aria-labelledby="h-ids">
+    <p class="eye" style="margin:0">Company data</p>
+    <h2 id="h-ids" style="font-size:24px;max-width:none">Federal identifiers</h2>
+    <dl>
+     <dt>UEI</dt><dd>WBTEMR2DWUE4</dd>
+     <dt>CAGE</dt><dd>141M2</dd>
+     <dt>NAICS</dt><dd>541511, 541519, 541611</dd>
+     <dt>Certified</dt><dd>Veteran-Owned and Service-Disabled Veteran-Owned</dd>
+    </dl>
+    <div class="badge"><img src="Veteran-Owned%20Certified.png" alt="U.S. Small Business Administration Veteran-Owned Certified"><img src="Service-Disabled%20Veteran-Owned-Certified.png" alt="U.S. Small Business Administration Service-Disabled Veteran-Owned Certified"><span>SBA certified Veteran-Owned and Service-Disabled Veteran-Owned small business.</span></div>
+   </aside>
+  </div>
+ </section>
+ <section class="band alt">
+  <div class="wrap">
+   <p class="small" style="margin:0 0 22px;font-size:16px">Veteran-owned and service-disabled veteran-owned consultancy focused on governed Power Platform delivery for federal environments. <a href="mailto:info@sitrepsystems.com" style="color:var(--cy);font-weight:600">info@sitrepsystems.com</a></p>
+   <div class="cs-grid" id="csGrid"></div>
+  </div>
+ </section>
+</main>
+
+<!-- ============ STORY ============ -->
+<main id="story-view" hidden>
+ <section class="band story grid">
+  <div class="wrap" style="position:relative">
+   <p class="eye">Origin story</p>
+   <h1 style="font-size:clamp(38px,5.4vw,64px);max-width:17ch">A planning tool built in 2009. Still in use today.</h1>
+   <div class="split" style="margin-top:36px">
+    <div class="prose">
+     <p>The assignment was Marine Air Wing Future Ops, as a Marine pilot in Iraq. That meant writing the flight schedule for every Marine aircraft in Iraq.</p>
+     <p>Every day brought a long list of requests to move people and equipment from one landing zone to another. Each one had to fit the aircraft, the fuel, and the flight hours available.</p>
+     <div class="facts"><div><b>2009</b><span>the year it was built</span></div><div><b>Today</b><span>still in use</span></div><div><b>1</b><span>squadron's worth of operations freed up</span></div></div>
+     <p>The answer was a planning tool. It worked out the distances between landing zones and kept a profile for each aircraft: how fast it flew, how far it could go before refueling, and where fuel was available.</p>
+     <p>From there it built whole flight schedules. It showed which requests each flight could support, and where each request got on and where it got off.</p>
+     <p>It saved so much time that a full squadron's worth of operations was freed up. That was in 2009, and the tool is still in use today.</p>
+     <p><strong>That was the start.</strong> It built a hunger for operational efficiency and showed the real power the right application can have. SitRep Systems does that work today, with Power Platform.</p>
+     <div class="sign"><span class="hand" aria-hidden="true">Chris Schumann</span><b>Chris Schumann</b><span>Founder, SitRep Systems</span></div>
+     <div class="btns"><a class="btn pri" href="#contact">Start a Conversation</a><a class="btn" href="#see-it-work">See It Work</a></div>
+    </div>
+    <figure class="map" style="margin:0">
+     <svg viewBox="0 0 400 320" role="img" aria-label="A flight route drawn between seven landing zones, with one fuel stop">
+      <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--line)" stroke-width="1"/></pattern></defs>
+      <rect width="400" height="320" fill="url(#g)"/>
+      <path d="M40 260 L110 205 L95 120 L175 80 L250 135 L320 70 L355 210" fill="none" stroke="var(--cy)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="var(--ink)">
+       <circle cx="40" cy="260" r="7" fill="var(--cy)"/><text x="52" y="276">LZ 1</text>
+       <circle cx="110" cy="205" r="6" fill="none" stroke="var(--cy)" stroke-width="2"/><text x="122" y="210">LZ 2</text>
+       <circle cx="95" cy="120" r="6" fill="none" stroke="var(--cy)" stroke-width="2"/><text x="40" y="108">LZ 3</text>
+       <circle cx="175" cy="80" r="6" fill="none" stroke="var(--cy)" stroke-width="2"/><text x="150" y="64">LZ 4</text>
+       <circle cx="250" cy="135" r="9" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="232" y="164" fill="#f59e0b">LZ 5 fuel</text>
+       <circle cx="320" cy="70" r="6" fill="none" stroke="var(--cy)" stroke-width="2"/><text x="300" y="54">LZ 6</text>
+       <circle cx="355" cy="210" r="7" fill="var(--cy)"/><text x="318" y="236">LZ 7</text>
+      </g>
+     </svg>
+     <figcaption class="cap">An illustration of the idea: one aircraft, one route, every stop checked against range and fuel.</figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+</main>
+
+<!-- ============ DEMO PAGE ============ -->
+<main id="demo-view" hidden>
+ <div class="demopage">
+  <div class="demobar">
+   <p><b style="color:var(--ink)">Live demo:</b> SitRep ops board. Fictional program and sample data.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#see-it-work">Back to the Site</a><a class="btn pri" href="#contact">Talk to Us</a></div>
+  </div>
+  <iframe id="demoFrame" title="SitRep ops board demo" loading="lazy"></iframe>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap"><span>&copy; 2026 SitRep Systems. All rights reserved.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="#see-it-work">See It Work</a><a href="#capability-statement">Capability Statement</a></span></div>
+</footer>
+
+<script>
+/*
+ * Banner animation: drifting points joined when they come close, with signals that travel
+ * from point to point along the links. Canvas only, no libraries.
+ */
+{
+'use strict';
+const cv = document.getElementById('net');
+const host = cv && cv.parentElement;
+const ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+if (ctx) {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const probe = document.createElement('i');
+  probe.style.cssText = 'position:absolute;width:0;height:0;color:var(--net)';
+  host.append(probe);
+  let rgb = '45,212,191', W = 0, H = 0, D = 150, pts = [], sig = [], raf = 0, onScreen = true, mouse = null, last = 0;
+  const readColor = () => { const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g); if (m) rgb = m.slice(0, 3).join(','); };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function size() {
+    const r = host.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    D = Math.max(110, Math.min(180, W / 7));
+    const n = Math.round(Math.min(95, Math.max(28, W * H / 9500)));
+    while (pts.length < n) pts.push({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-.28, .28), vy: rnd(-.22, .22), r: Math.random() < .14 ? rnd(2.6, 3.6) : rnd(1.1, 2) });
+    pts.length = n;
+    for (const p of pts) { p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); }
+    sig = [];
+    for (let i = 0; i < Math.max(3, Math.round(n / 14)); i++) sig.push(newSignal());
+    if (RM.matches) frame(0);
+  }
+  function neighbours(i) {
+    const p = pts[i], out = [];
+    pts.forEach((q, j) => { if (j !== i && Math.hypot(p.x - q.x, p.y - q.y) < D) out.push(j); });
+    return out;
+  }
+  function newSignal(from) {
+    const a = from ?? Math.floor(Math.random() * pts.length);
+    const nb = neighbours(a);
+    return { a, b: nb.length ? nb[Math.floor(Math.random() * nb.length)] : a, t: 0, sp: rnd(.012, .022), trail: [] };
+  }
+  function step(dt) {
+    const fixed = egg ? egg.set : null; // landing zones hold still once the route is drawn
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (fixed && fixed.has(i)) continue;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+    }
+    for (let k = 0; k < sig.length; k++) {
+      const s = sig[k];
+      s.t += s.sp * dt;
+      const A = pts[s.a], B = pts[s.b];
+      if (!A || !B || Math.hypot(A.x - B.x, A.y - B.y) > D * 1.15) { sig[k] = newSignal(); continue; }
+      if (s.t >= 1) { const n = newSignal(s.b); n.trail = s.trail; sig[k] = n; }
+    }
+  }
+  function frame(t) {
+    const dt = last ? Math.min(3, (t - last) / 16.7) : 1;
+    last = t;
+    if (!RM.matches) step(dt);
+    ctx.clearRect(0, 0, W, H);
+    drawTopo();
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < D) {
+          ctx.strokeStyle = `rgba(${rgb},${(1 - d / D) * .42})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      if (mouse) {
+        const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (d < D * 1.2) {
+          ctx.strokeStyle = `rgba(${rgb},${(1 - d / (D * 1.2)) * .6})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+    }
+    for (const p of pts) {
+      if (p.r > 2.5) {
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        g.addColorStop(0, `rgba(${rgb},.35)`); g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(${rgb},${p.r > 2.5 ? .95 : .7})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    }
+    if (!RM.matches) for (const s of sig) {
+      const A = pts[s.a], B = pts[s.b];
+      if (!A || !B) continue;
+      const x = A.x + (B.x - A.x) * s.t, y = A.y + (B.y - A.y) * s.t;
+      s.trail.push([x, y]); if (s.trail.length > 18) s.trail.shift();
+      for (let i = 1; i < s.trail.length; i++) {
+        ctx.strokeStyle = `rgba(${rgb},${i / s.trail.length * .9})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(...s.trail[i - 1]); ctx.lineTo(...s.trail[i]); ctx.stroke();
+      }
+      ctx.lineWidth = 1;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+      g.addColorStop(0, `rgba(${rgb},.9)`); g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+    }
+    drawEgg();
+    if (!RM.matches && onScreen && !document.hidden) raf = requestAnimationFrame(frame);
+    else raf = 0;
+  }
+
+  // Hidden route: click a dot, or leave the page idle, and a route draws itself between landing zones
+  let egg = null, lastAct = performance.now();
+  const dist = (a, b) => Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y);
+  const pathLen = o => { let L = 0; for (let i = 1; i < o.length; i++) L += dist(o[i - 1], o[i]); return L; };
+  function plan(start) {
+    const wide = W > 760;
+    const ok = i => { const p = pts[i]; return p.x > 24 && p.x < W - 24 && p.y > 24 && p.y < H - 56 && (!wide || p.x > W * .5); };
+    const cand = pts.map((_, i) => i).filter(ok);
+    if (start == null || !ok(start)) start = cand.length ? cand[Math.floor(Math.random() * cand.length)] : 0;
+    cand.sort((a, b) => dist(start, a) - dist(start, b));
+    const pick = [start];
+    for (const i of cand) { if (pick.length >= 8) break; if (pick.every(j => dist(i, j) > 70)) pick.push(i); }
+    // nearest neighbour, then 2-opt on the open path
+    let order = [pick[0]], left = pick.slice(1);
+    while (left.length) { const last = order[order.length - 1]; left.sort((a, b) => dist(last, a) - dist(last, b)); order.push(left.shift()); }
+    let better = true;
+    while (better) {
+      better = false;
+      for (let i = 1; i < order.length - 1; i++) for (let k = i + 1; k < order.length; k++) {
+        const o = order.slice(0, i).concat(order.slice(i, k + 1).reverse(), order.slice(k + 1));
+        if (pathLen(o) + .01 < pathLen(order)) { order = o; better = true; }
+      }
+    }
+    const topo = [];
+    const cs = [order[0], order[Math.floor(order.length / 2)], order[order.length - 1]].map(i => ({ x: pts[i].x + rnd(-60, 60), y: pts[i].y + rnd(-40, 40) }));
+    for (const c of cs) {
+      const ph = [rnd(0, 6.3), rnd(0, 6.3), rnd(0, 6.3)], rings = 5 + Math.floor(Math.random() * 3), step = rnd(26, 36);
+      for (let k = 1; k <= rings; k++) topo.push({ x: c.x, y: c.y, R: k * step, ph: ph.map(v => v + k * .35), idx: k % 4 === 0 });
+    }
+    egg = { ids: order, set: new Set(order), t0: performance.now(), shown: false, topo, h: { seg: 0, f: 0, dir: 1, wait: 600, ang: null, last: 0 } };
+    if (heli) heli.classList.remove('on');
+    if (RM.matches || !raf) frame(performance.now());
+  }
+  function drawTopo() {
+    if (!egg || !egg.topo) return;
+    const a = RM.matches ? 1 : Math.min(1, (performance.now() - egg.t0) / 2200);
+    ctx.save();
+    for (const r of egg.topo) {
+      ctx.strokeStyle = `rgba(${rgb},${(r.idx ? .2 : .11) * a})`; ctx.lineWidth = r.idx ? 1.3 : 1;
+      ctx.beginPath();
+      for (let s2 = 0; s2 <= 72; s2++) {
+        const t = s2 / 72 * Math.PI * 2, f = 1 + .14 * Math.sin(3 * t + r.ph[0]) + .07 * Math.sin(5 * t + r.ph[1]) + .05 * Math.sin(2 * t + r.ph[2]);
+        const x = r.x + Math.cos(t) * r.R * f * 1.25, y = r.y + Math.sin(t) * r.R * f;
+        if (s2) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawEgg() {
+    if (!egg) return;
+    const ids = egg.ids.filter(i => pts[i]);
+    if (ids.length < 2) return;
+    const prog = RM.matches ? 1 : Math.min(1, (performance.now() - egg.t0) / 2800);
+    let total = 0; const seg = [];
+    for (let i = 1; i < ids.length; i++) { const d = dist(ids[i - 1], ids[i]); seg.push(d); total += d; }
+    let budget = total * prog, reached = 1;
+    ctx.save();
+    ctx.strokeStyle = `rgba(${rgb},.95)`; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(pts[ids[0]].x, pts[ids[0]].y);
+    for (let i = 1; i < ids.length && budget > 0; i++) {
+      const A = pts[ids[i - 1]], B = pts[ids[i]], f = Math.min(1, budget / seg[i - 1]);
+      ctx.lineTo(A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f);
+      budget -= seg[i - 1]; if (f >= 1) reached = i + 1;
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
+    for (let k = 0; k < reached; k++) {
+      const p = pts[ids[k]];
+      ctx.strokeStyle = `rgba(${rgb},.9)`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7); ctx.stroke();
+      ctx.fillStyle = `rgba(${rgb},.95)`;
+      ctx.fillText('LZ ' + (k + 1), p.x + 9, p.y - 8);
+    }
+    ctx.restore();
+    if (prog >= 1 && !egg.shown) { egg.shown = true; const line = document.getElementById('egg'); if (line) line.classList.add('on'); if (heli) heli.classList.add('on'); }
+    if (prog >= 1) flyHeli(ids);
+  }
+  // CH-53E: once the route is drawn it flies LZ to LZ, out and back, and opens the story when clicked
+  const heli = document.getElementById('heli');
+  if (heli && RM.matches) { const sv = heli.querySelector('svg'); if (sv && sv.pauseAnimations) sv.pauseAnimations(); }
+  function flyHeli(ids) {
+    if (!heli) return;
+    const h = egg.h, now = performance.now(), dt = h.last ? Math.min(100, now - h.last) : 16;
+    h.last = now;
+    const n = ids.length;
+    if (h.seg > n - 2) h.seg = n - 2;
+    const from = () => pts[ids[h.dir > 0 ? h.seg : h.seg + 1]], to = () => pts[ids[h.dir > 0 ? h.seg + 1 : h.seg]];
+    if (!RM.matches) {
+      if (h.wait > 0) h.wait -= dt;
+      else {
+        const A = from(), B = to(), L = Math.max(1, Math.hypot(B.x - A.x, B.y - A.y));
+        h.f += (W < 700 ? .05 : .07) * dt / L;
+        if (h.f >= 1) {
+          h.f = 0; h.wait = 700;
+          if (h.dir > 0) { if (h.seg < n - 2) h.seg++; else h.dir = -1; }
+          else { if (h.seg > 0) h.seg--; else h.dir = 1; }
+        }
+      }
+    }
+    const A = from(), B = to();
+    const ease = f => f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    const e = ease(h.f), x = A.x + (B.x - A.x) * e, y = A.y + (B.y - A.y) * e;
+    const want = Math.atan2(B.y - A.y, B.x - A.x) + Math.PI / 2;
+    if (h.ang == null || RM.matches) h.ang = want;
+    else { let d = want - h.ang; d = Math.atan2(Math.sin(d), Math.cos(d)); h.ang += d * Math.min(1, dt / 260); }
+    heli.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${h.ang.toFixed(3)}rad)`;
+    const c = Math.cos(-h.ang), sn = Math.sin(-h.ang); // keep the ground shadow falling the same way as it turns
+    heli.style.setProperty('--sx', (4 * c - 7 * sn).toFixed(1) + 'px'); heli.style.setProperty('--sy', (4 * sn + 7 * c).toFixed(1) + 'px');
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('a,button,h1,p,span,input,select')) return;
+    const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = -1, bd = 26;
+    pts.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0) plan(best);
+  });
+  for (const ev of ['pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(ev, () => { lastAct = performance.now(); }, { passive: true });
+  setInterval(() => { if (!egg && onScreen && !document.hidden && performance.now() - lastAct > 12000) plan(); }, 1000);
+  const play = () => { if (!raf && !RM.matches && onScreen && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+  host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; if (RM.matches) frame(0); });
+  host.addEventListener('pointerleave', () => { mouse = null; if (RM.matches) frame(0); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => size()).observe(host); else addEventListener('resize', size);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; play(); }).observe(host);
+  document.addEventListener('visibilitychange', play);
+  const recolor = () => { readColor(); if (RM.matches) frame(0); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+  new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  RM.addEventListener('change', () => { size(); play(); });
+  readColor(); size(); play();
+}
+}
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const caps=[
+ ['01','Power Platform Solution Architecture','Architecture for Power Apps, Power Automate, Dataverse, Power BI, Teams, and Microsoft 365 data sources.','Replacing spreadsheets, SharePoint sprawl, manual status trackers, and brittle handoffs.'],
+ ['02','Federal Human-Centered Delivery','Discovery, journey mapping, backlog shaping, and iterative delivery for users who work inside real policy constraints.','The workflow must be usable, 508-aware, demo-ready, and credible with government stakeholders.'],
+ ['03','Governed Modernization and AI','Modern delivery patterns that respect GCC, GCC High, FedRAMP boundaries, and agency-approved AI tooling.','A team needs Copilot Studio or AI-augmented workflows without stepping outside approved guardrails.']];
+$('capCards').innerHTML=caps.map(c=>`<article class="card"><div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="use"><strong>Useful when:</strong> ${c[3]}</div></article>`).join('');
+const creds=[['Environment','GCC / GCC High'],['Delivery','SAFe / Agile'],['Accessibility','Section 508 aware'],['Governance','ATO-aware build patterns'],['UEI','WBTEMR2DWUE4'],['CAGE','141M2'],['NAICS','541511 / 541519 / 541611'],['Certification','Veteran-Owned / SDVOSB']];
+$('creds').innerHTML=creds.map(c=>`<div><span>${c[0]}</span><strong>${c[1]}</strong></div>`).join('');
+const steps=[['Discover','Map users, pain points, data, constraints, and mission outcomes.'],['Design','Shape journeys, screens, roles, security, and reporting needs.'],['Build','Deliver Power Apps, Dataverse, automations, and dashboards in increments.'],['Govern','Align with ATO, 508, environment strategy, and maintainable patterns.'],['Transition','Document, train, and hand off cleanly to government or prime teams.']];
+$('steps').innerHTML=steps.map((s,i)=>`<button type="button" aria-pressed="${i===0}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('steps').children)x.setAttribute('aria-pressed',x===b)});
+const work=[['Intake modernization','From spreadsheet queue to governed workflow','Modeled request intake, status, ownership, and reporting in Dataverse with a Power Apps front end and Power Automate notifications.','Power Apps / Dataverse / Power Automate'],['Executive reporting','Cleaner briefing visibility from scattered sources','Reframed recurring status reporting into a governed data model and Power BI view that reduced manual reconciliation.','Power BI / SharePoint / Dataverse'],['Compliance-aware delivery','Usable app patterns inside federal constraints','Supported iterative delivery, stakeholder demos, 508-aware interface decisions, and transition planning for government maintainers.','GCC / Teams / Microsoft 365']];
+$('workCards').innerHTML=work.map(w=>`<article class="card"><p class="kind">${w[0]}</p><h3>${w[1]}</h3><p>${w[2]}</p><div class="stack">${w[3]}</div></article>`).join('');
+const lanes=[['Backlog','3',[['Records retention intake','Ops · Jan 12',''],['Field survey form','Data · Jan 19','']]],['In progress','4/4',[['Approval routing','Workflow · Dec 22','grn'],['Briefing dashboard','Reporting · Dec 30','amb lift'],['Role model review','Security · Jan 6','red']]],['Review','2/3',[['Training guide','Transition · Dec 18','grn'],['508 checks','Quality · Dec 20','']]],['Done','5',[['Discovery readout','Dec 4','grn'],['Data model v1','Dec 11','grn']]]];
+$('lanes').innerHTML=lanes.map(l=>`<div class="lane"><h4><span>${l[0]}</span><span>${l[1]}</span></h4>${l[2].map(t=>`<div class="tk ${t[2]}">${t[0]}<small>${t[1]}</small></div>`).join('')}</div>`).join('');
+
+// before and after slider: sweeps by itself until the visitor takes it
+const ba=$('ba'),hd=$('baHandle');let pos=50,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=0,drag=false,raf2=0,vis=true;
+const setP=v=>{pos=Math.max(0,Math.min(100,v));ba.style.setProperty('--p',pos+'%');hd.setAttribute('aria-valuenow',Math.round(pos))};
+const stopAuto=()=>{auto=false;cancelAnimationFrame(raf2)};
+const sweep=t=>{if(!auto)return;if(!t0)t0=t;setP(50+38*Math.sin((t-t0)/1300));if(vis&&!document.hidden)raf2=requestAnimationFrame(sweep);else raf2=0};
+const play2=()=>{if(auto&&!raf2&&vis&&!document.hidden)raf2=requestAnimationFrame(sweep)};
+const fromX=x=>{const r=ba.getBoundingClientRect();setP((x-r.left)/r.width*100)};
+ba.addEventListener('pointerdown',e=>{stopAuto();drag=true;ba.setPointerCapture(e.pointerId);fromX(e.clientX)});
+ba.addEventListener('pointermove',e=>{if(drag)fromX(e.clientX)});
+const end=()=>{drag=false};ba.addEventListener('pointerup',end);ba.addEventListener('pointercancel',end);
+hd.addEventListener('keydown',e=>{const k={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(k===undefined)return;e.preventDefault();stopAuto();setP(pos+k)});
+hd.addEventListener('focus',stopAuto);
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{vis=es[0].isIntersecting;play2()});io2.observe(ba)}
+document.addEventListener('visibilitychange',play2);
+setP(50);play2();
+// planning tool: same rules as the previous site
+const ranges=[[[4,8],[6,10],[8,14]],[[6,10],[8,14],[12,18]],[[8,12],[12,18],[16,24]]];
+const envAdd=[0,2,4];
+const teams=['lean architect plus delivery support','architect, maker, analyst, and stakeholder lead','architecture lead with delivery, reporting, governance, and transition support'];
+const calc=()=>{const z=$('pSize').selectedIndex,b=ranges[z][$('pCx').selectedIndex],a=envAdd[$('pEnv').selectedIndex];$('pOut').textContent=(b[0]+a)+' to '+(b[1]+a)+' weeks';$('pTeam').textContent=teams[z]+' across discovery, design, build, governance, and transition.'};
+for(const id of ['pSize','pCx','pEnv'])$(id).addEventListener('change',calc);calc();
+// contact form: opens a prefilled email to info@sitrepsystems.com
+$('cform').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();if(!v('cEmail')||!v('cMsg')){$('cOk').textContent='Please add your work email and a message.';return}
+const body='Name: '+v('cName')+'\nOrganization: '+v('cOrg')+'\nEmail: '+v('cEmail')+'\n\n'+v('cMsg');
+location.href='mailto:info@sitrepsystems.com?subject='+encodeURIComponent('SitRep Systems: '+$('cTopic').value)+'&body='+encodeURIComponent(body);
+$('cOk').textContent='Your email app should open with the message ready to send.'});
+// cap statement content
+const cs=[['Core competencies',['Power Apps architecture for federal workflows and mission support processes.','Dataverse data modeling, role design, environment planning, and maintainable solution structure.','Power Automate workflows for intake, routing, approvals, notifications, and handoffs.','Power BI dashboards for executive reporting, operational visibility, and briefing support.','Human-centered discovery, journey mapping, prototype feedback, and iterative delivery.','AI-augmented workflow planning using approved Microsoft and agency tooling boundaries.']],['Differentiators',['Federal delivery experience supporting strategic planning workflows and government PM collaboration.','Comfortable operating in GCC and GCC High Power Platform environments.','Practical ATO-aware delivery patterns, documentation habits, and transition planning.','Strong enough technically to architect, clear enough to work directly with nontechnical users.','Built for prime capture teams that need credible modernization language and real delivery depth.']],['Representative work',['Modernized spreadsheet-based intake into a governed Power Apps and Dataverse workflow.','Converted fragmented reporting inputs into cleaner Power BI views for leadership visibility.','Supported iterative app delivery with stakeholder demos, 508-aware UI decisions, and handoff materials.']],['Technology stack',['Power Apps, Power Automate, Dataverse, Power BI, Teams, SharePoint, Microsoft 365.','GCC and GCC High delivery patterns.','Copilot Studio and AI-enabled workflow planning where approved by agency policy.']]];
+$('csGrid').innerHTML=cs.map(s=>`<article class="card"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+// theme
+const root=document.documentElement;
+const cur=()=>root.dataset.theme==='light'?'light':'dark';
+const tell=()=>{try{localStorage.setItem('srTheme',cur());localStorage.setItem('sitrep-theme',cur())}catch(e){}const f=$('demoFrame');try{f.contentWindow&&f.contentWindow.postMessage({srTheme:cur()},'*')}catch(e){}};
+$('tog').addEventListener('click',()=>{root.dataset.theme=cur()==='light'?'dark':'light';tell()});
+new MutationObserver(tell).observe(root,{attributes:true,attributeFilter:['data-theme']});
+$('demoFrame').addEventListener('load',tell);
+// menu
+$('burger').addEventListener('click',()=>{const o=$('menu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+$('menu').addEventListener('click',e=>{if(e.target.closest('a')){$('menu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
+// routing: home sections, capability statement, demo page
+const homeIds=['home','capabilities','federal-ready','approach','work','see-it-work','planning','contact'];
+function route(){
+ const h=location.hash.slice(1)||'home';
+ const view=h==='capability-statement'?'cs':h==='demo'?'demo':h==='story'?'story':'home';
+ $('home-view').hidden=view!=='home';$('cs-view').hidden=view!=='cs';$('demo-view').hidden=view!=='demo';$('story-view').hidden=view!=='story';
+ document.querySelector('footer').hidden=view==='demo';
+ if(view==='demo'&&!$('demoFrame').getAttribute('src'))$('demoFrame').setAttribute('src','demo.html');
+ if(view==='home'){const t=document.getElementById(homeIds.includes(h)?h:'home');requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))}
+ else scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
 </body>
 </html>
